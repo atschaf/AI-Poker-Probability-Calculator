@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>AI Poker Probability Calculator</title>
+<meta name="theme-color" content="#0c1310" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Poker Odds" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<link rel="icon" href="data:image/png;base64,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" />
+<link rel="manifest" href='data:application/manifest+json,{"name":"Poker Odds","short_name":"Poker Odds","display":"standalone","background_color":"%230c1310","theme_color":"%230c1310","icons":[{"src":"data:image/png;base64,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","sizes":"180x180","type":"image/png"}]}' />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+html,body{margin:0;padding:0;background:#0c1310;}
+*{-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0c1310; --panel:#111b16; --panel2:#0e1713; --line:#22302a;
+  --cream:#efe9da; --muted:#8a9a90; --faint:#5f6f66;
+  --win:#d8a838; --tie:#cfc8b6; --lose:#9c3f4e; --track:#1a241f; --edge:#4fae7a;
+}
+.pk-root{
+  font-family:'Inter',system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%, #14201a 0%, var(--bg) 60%);
+  color:var(--cream);
+  max-width:560px; margin:0 auto;
+  padding:calc(22px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  min-height:100vh; box-sizing:border-box; -webkit-font-smoothing:antialiased;
+}
+.pk-root *{box-sizing:border-box;}
+.pk-root button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+.pk-root button:focus-visible{outline:2px solid var(--win); outline-offset:2px; border-radius:6px;}
+.pk-head{text-align:center; margin-bottom:20px;}
+.pk-title{display:flex; align-items:center; justify-content:center; gap:8px;}
+.pk-title h1{font-family:'Spline Sans Mono',monospace; font-weight:600; font-size:26px; letter-spacing:.16em; margin:0; color:var(--cream);}
+.pk-suitmark{font-size:13px; color:var(--faint);}
+.pk-suitmark.s-r{color:#b65460;}
+.pk-sub{color:var(--muted); font-size:12.5px; margin:8px 0 0; letter-spacing:.01em;}
+.pk-eyebrow{font-family:'Spline Sans Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);}
+.pk-seg{display:flex; gap:4px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:4px; margin-bottom:8px;}
+.pk-segbtn{flex:1; padding:10px 6px; border-radius:9px; font-size:13.5px; font-weight:600; color:var(--muted); transition:background .18s,color .18s; letter-spacing:.01em;}
+.pk-segbtn.on{background:var(--win); color:#1a1206; box-shadow:0 1px 0 rgba(0,0,0,.4);}
+.pk-gamenote{text-align:center; color:var(--faint); font-size:11.5px; margin:0 0 18px; font-family:'Spline Sans Mono',monospace; letter-spacing:.02em;}
+.pk-opp{display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+.pk-stepper{display:flex; align-items:center; gap:2px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:3px;}
+.pk-stepper button{width:34px; height:32px; font-size:19px; font-weight:600; color:var(--cream); border-radius:7px; line-height:1;}
+.pk-stepper button:hover:not(:disabled){background:var(--track);}
+.pk-stepper button:disabled{color:var(--faint); cursor:default;}
+.pk-oppnum{font-family:'Spline Sans Mono',monospace; font-size:17px; min-width:26px; text-align:center; font-weight:600;}
+.pk-oppcap{color:var(--faint); font-size:12px;}
+.pk-section{margin-bottom:20px;}
+.pk-rowhead{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+.pk-clear{font-size:11.5px; color:var(--muted); font-family:'Spline Sans Mono',monospace; letter-spacing:.06em;}
+.pk-clear:hover{color:var(--cream);}
+.pk-section > .pk-eyebrow{display:block; margin-bottom:12px;}
+.pk-cards{display:flex; gap:10px;}
+.pk-board{display:flex; gap:10px; align-items:flex-start;}
+.pk-group{display:flex; gap:6px; position:relative; padding-bottom:18px;}
+.pk-group + .pk-group{padding-left:10px; border-left:1px solid var(--line); margin-left:2px;}
+.pk-grouplbl{position:absolute; bottom:0; left:0; font-family:'Spline Sans Mono',monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint);}
+.pk-slot{flex:1 1 0; min-width:0; aspect-ratio:5/7; max-width:58px; background:var(--panel); border:1.5px dashed var(--line); border-radius:9px; display:flex; align-items:center; justify-content:center; transition:border-color .15s, transform .1s; padding:0;}
+.pk-slot.lg{max-width:66px;}
+.pk-slot:active{transform:scale(.97);}
+.pk-slot.active{border-color:var(--win); border-style:solid;}
+.pk-slot.filled{border-style:solid; border-color:#cfc7b3; background:var(--cream); box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.pk-plus{color:var(--faint); font-size:22px; font-weight:300;}
+.pk-card{display:flex; flex-direction:column; align-items:center; justify-content:center; color:#15170f; line-height:1;}
+.pk-card.s-r{color:#c2283b;}
+.pk-crank{font-weight:700; font-size:18px;}
+.pk-csuit{font-size:17px; margin-top:1px;}
+.pk-slot.lg .pk-crank{font-size:21px;}
+.pk-slot.lg .pk-csuit{font-size:20px;}
+.pk-result{background:linear-gradient(180deg, var(--panel) 0%, var(--panel2) 100%); border:1px solid var(--line); border-radius:16px; padding:20px 18px; margin-top:6px;}
+.pk-empty{text-align:center; color:var(--muted); font-size:14px; padding:26px 0;}
+.pk-readout{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px;}
+.pk-big{display:flex; align-items:baseline; font-family:'Spline Sans Mono',monospace;}
+.pk-bignum{font-size:60px; font-weight:600; line-height:.9; color:var(--win); letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+.pk-bigpct{font-size:26px; font-weight:500; color:var(--win); margin-left:3px;}
+.pk-biglbl{display:flex; flex-direction:column; align-items:flex-end; text-align:right;}
+.pk-biglbl span{font-size:12px; color:var(--muted);}
+.pk-live{font-family:'Spline Sans Mono',monospace; font-size:10.5px !important; color:var(--faint) !important; letter-spacing:.06em;}
+.pk-rail{display:flex; height:14px; border-radius:7px; overflow:hidden; margin:18px 0 12px; background:var(--track); border:1px solid var(--line);}
+.pk-seg-win{background:var(--win); transition:width .5s cubic-bezier(.4,0,.2,1);}
+.pk-seg-tie{background:var(--tie); transition:width .5s cubic-bezier(.4,0,.2,1);}
+.pk-seg-lose{background:var(--lose); transition:width .5s cubic-bezier(.4,0,.2,1);}
+.pk-legend{display:flex; gap:18px; margin-bottom:6px;}
+.pk-leg{display:flex; align-items:center; gap:6px;}
+.pk-dot{width:9px; height:9px; border-radius:2px; display:inline-block;}
+.pk-dot.win{background:var(--win);} .pk-dot.tie{background:var(--tie);} .pk-dot.lose{background:var(--lose);}
+.pk-leglbl{font-size:12px; color:var(--muted);}
+.pk-legval{font-family:'Spline Sans Mono',monospace; font-size:12.5px; font-weight:500; color:var(--cream); font-variant-numeric:tabular-nums;}
+.pk-made{display:flex; flex-direction:column; gap:3px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line);}
+.pk-madeval{font-size:16px; font-weight:600; color:var(--cream);}
+.pk-madehint{font-size:13px; color:var(--faint);}
+.pk-streets{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:16px;}
+.pk-street{background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:9px 4px; text-align:center; display:flex; flex-direction:column; gap:3px;}
+.pk-street.now{border-color:var(--win); background:rgba(216,168,56,.07);}
+.pk-streetlbl{font-family:'Spline Sans Mono',monospace; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);}
+.pk-streetval{font-family:'Spline Sans Mono',monospace; font-size:14px; font-weight:600; color:var(--cream); font-variant-numeric:tabular-nums;}
+.pk-street.now .pk-streetval{color:var(--win);}
+.pk-footnote{margin-top:14px; font-size:11px; color:var(--faint); font-family:'Spline Sans Mono',monospace; letter-spacing:.02em;}
+.pk-disclaimer{font-size:10.5px; color:var(--faint); text-align:center; margin:16px 6px 0; line-height:1.5;}
+.pk-install{font-size:11px; color:var(--muted); text-align:center; margin:14px 6px 0; line-height:1.55;}
+.pk-coach{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+.pk-coachhead{display:flex; justify-content:space-between; align-items:center; margin-bottom:11px;}
+.pk-badge{font-family:'Spline Sans Mono',monospace; font-size:10px; font-weight:600; letter-spacing:.08em; padding:4px 10px; border-radius:999px; border:1px solid currentColor; white-space:nowrap;}
+.pk-badge.win{color:var(--win);} .pk-badge.edge{color:var(--edge);} .pk-badge.even{color:var(--muted);} .pk-badge.lose{color:var(--lose);}
+.pk-move{font-size:19px; font-weight:700; padding-left:11px; border-left:3px solid currentColor; margin-bottom:9px;}
+.pk-move.win{color:var(--win);} .pk-move.edge{color:var(--edge);} .pk-move.even{color:var(--cream);} .pk-move.lose{color:var(--lose);}
+.pk-why{font-size:13px; line-height:1.55; color:var(--muted); margin:0 0 15px;}
+.pk-po{margin-bottom:13px;}
+.pk-polbl{font-size:11.5px; color:var(--faint); font-family:'Spline Sans Mono',monospace; letter-spacing:.03em;}
+.pk-poinputs{display:flex; gap:10px; margin-top:8px;}
+.pk-poinputs label{flex:1; display:flex; flex-direction:column; gap:6px; font-size:10px; color:var(--muted); font-family:'Spline Sans Mono',monospace; letter-spacing:.1em; text-transform:uppercase;}
+.pk-poinputs input{background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:11px 12px; color:var(--cream); font-family:'Spline Sans Mono',monospace; font-size:16px; font-variant-numeric:tabular-nums; width:100%;}
+.pk-poinputs input:focus{outline:none; border-color:var(--win);}
+.pk-meter{position:relative; height:12px; background:var(--track); border:1px solid var(--line); border-radius:6px; margin:6px 0 9px;}
+.pk-meterfill{height:100%; border-radius:6px; transition:width .4s ease;}
+.pk-meterfill.win{background:var(--win);} .pk-meterfill.edge{background:var(--edge);} .pk-meterfill.even{background:var(--muted);} .pk-meterfill.lose{background:var(--lose);}
+.pk-metermark{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--cream); border-radius:1px;}
+.pk-metermark::after{content:""; position:absolute; top:-5px; left:-3px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid var(--cream);}
+.pk-merow{display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); margin-bottom:13px;}
+.pk-merow b{color:var(--cream); font-family:'Spline Sans Mono',monospace; font-weight:600;}
+.pk-tips{list-style:none; padding:0; margin:0 0 13px; display:flex; flex-direction:column; gap:8px;}
+.pk-tips li{position:relative; padding-left:17px; font-size:12.5px; line-height:1.5; color:var(--muted);}
+.pk-tips li::before{content:"\2666"; position:absolute; left:0; top:2px; color:var(--win); font-size:9px;}
+.pk-caveat{font-size:10.5px; color:var(--faint); line-height:1.55; margin:0;}
+.pk-sheetwrap{position:fixed; inset:0; background:rgba(4,8,6,.6); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); display:flex; align-items:flex-end; justify-content:center; z-index:50;}
+.pk-sheet{width:100%; max-width:560px; background:var(--panel,#111b16); border:1px solid var(--line,#22302a); border-bottom:none; border-radius:18px 18px 0 0; padding:16px 14px calc(18px + env(safe-area-inset-bottom)); animation:pk-up .22s ease;}
+@keyframes pk-up{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.pk-sheethead{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+.pk-sheethead span{font-family:'Spline Sans Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+.pk-x{font-size:16px; color:var(--muted); width:30px; height:30px; border-radius:8px;}
+.pk-x:hover{background:var(--track); color:var(--cream);}
+.pk-grid{display:grid; grid-template-columns:24px repeat(13,1fr); gap:4px; align-items:center;}
+.pk-suitcol{text-align:center; font-size:15px; color:#15170f; background:var(--cream,#efe9da); border-radius:6px; height:32px; display:flex; align-items:center; justify-content:center;}
+.pk-suitcol.s-r{color:#c2283b;}
+.pk-pc{background:var(--cream,#efe9da); color:#15170f; border-radius:6px; height:32px; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; transition:transform .08s; padding:0; box-shadow:0 1px 2px rgba(0,0,0,.35);}
+.pk-pc.s-r{color:#c2283b;}
+.pk-pc:active{transform:scale(.9);}
+.pk-pc.sel{outline:2.5px solid var(--win); outline-offset:1px;}
+.pk-pc.dis{background:#1b241f; color:#3a463f; cursor:default;}
+.pk-remove{margin-top:14px; width:100%; padding:12px; border-radius:10px; background:var(--panel2); border:1px solid var(--line); color:var(--lose); font-size:13px; font-weight:600; letter-spacing:.02em;}
+.pk-remove:hover{background:rgba(156,63,78,.12);}
+@media (prefers-reduced-motion: reduce){ .pk-seg-win,.pk-seg-tie,.pk-seg-lose,.pk-meterfill{transition:none;} .pk-sheet{animation:none;} }
+@media (max-width:360px){ .pk-bignum{font-size:52px;} .pk-grid{grid-template-columns:20px repeat(13,1fr); gap:3px;} .pk-pc{height:29px; font-size:12px;} }
+</style>
+</head>
+<body>
+<div class="pk-root">
+  <header class="pk-head">
+    <div class="pk-title">
+      <span class="pk-suitmark s-r">&#9829;</span><span class="pk-suitmark">&#9824;</span>
+      <h1>POKER&nbsp;ODDS</h1>
+      <span class="pk-suitmark s-r">&#9830;</span><span class="pk-suitmark">&#9827;</span>
+    </div>
+    <p class="pk-sub">Live Monte&nbsp;Carlo equity &mdash; watch it move street by street</p>
+  </header>
+  <div class="pk-seg" id="seg" role="tablist" aria-label="Game type"></div>
+  <p class="pk-gamenote" id="gamenote"></p>
+  <div class="pk-opp">
+    <span class="pk-eyebrow">Opponents</span>
+    <div class="pk-stepper">
+      <button id="oppMinus" aria-label="Fewer opponents">&minus;</button>
+      <span class="pk-oppnum" id="oppNum">1</span>
+      <button id="oppPlus" aria-label="More opponents">+</button>
+    </div>
+    <span class="pk-oppcap" id="oppCap">random hand</span>
+  </div>
+  <section class="pk-section">
+    <div class="pk-rowhead"><span class="pk-eyebrow">Your hand</span><button class="pk-clear" id="clearAll">Clear all</button></div>
+    <div class="pk-cards" id="holeCards"></div>
+  </section>
+  <section class="pk-section">
+    <span class="pk-eyebrow">Community board</span>
+    <div class="pk-board" id="board"></div>
+  </section>
+  <section class="pk-result" id="result"></section>
+  <p class="pk-disclaimer">Estimates assume opponents hold random cards. Numbers are Monte&nbsp;Carlo approximations and shift slightly each run.</p>
+  <p class="pk-install">On iPhone: open this page in <b>Safari</b>, tap the <b>Share</b> button, then <b>Add to Home Screen</b> to use it like an app (works offline after that).</p>
+</div>
+<div id="sheetMount"></div>
+
+<script>
+"use strict";
+/* ===== verified poker engine (id-based) ===== */
+var RANKS=["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+var PLURAL=["Twos","Threes","Fours","Fives","Sixes","Sevens","Eights","Nines","Tens","Jacks","Queens","Kings","Aces"];
+var SUITS=["\u2660","\u2665","\u2666","\u2663"];
+var SUIT_RED=[false,true,true,false];
+function cid(r,s){return r*4+s;} function cardR(id){return Math.floor(id/4);} function cardS(id){return id%4;}
+function topStraight(p,sd){
+  if(sd){for(var h=12;h>=8;h--){var ok=true;for(var k=0;k<5;k++)if(!p[h-k]){ok=false;break;}if(ok)return h;}
+    if(p[12]&&p[4]&&p[5]&&p[6]&&p[7])return 7;return -1;}
+  for(var h2=12;h2>=4;h2--){var ok2=true;for(var k2=0;k2<5;k2++)if(!p[h2-k2]){ok2=false;break;}if(ok2)return h2;}
+  if(p[12]&&p[0]&&p[1]&&p[2]&&p[3])return 3;return -1;}
+function enc(c,t0,t1,t2,t3,t4){return ((((c*16+(t0||0))*16+(t1||0))*16+(t2||0))*16+(t3||0))*16+(t4||0);}
+function decode(v){var tb=[],x=v;for(var i=0;i<5;i++){tb.unshift(x%16);x=Math.floor(x/16);}return{cat:x,tb:tb};}
+function scoreValue(ids,sd){
+  var rc=[0,0,0,0,0,0,0,0,0,0,0,0,0],suitR=[[],[],[],[]],present=[false,false,false,false,false,false,false,false,false,false,false,false,false];
+  for(var i=0;i<ids.length;i++){var r=cardR(ids[i]),s=cardS(ids[i]);rc[r]++;present[r]=true;suitR[s].push(r);}
+  var flushSuit=-1;for(var s2=0;s2<4;s2++)if(suitR[s2].length>=5){flushSuit=s2;break;}
+  if(flushSuit>=0){var fp=[false,false,false,false,false,false,false,false,false,false,false,false,false];for(var q=0;q<suitR[flushSuit].length;q++)fp[suitR[flushSuit][q]]=true;var sf=topStraight(fp,sd);if(sf>=0)return enc(8,sf);}
+  var quads=[],trips=[],pairs=[];
+  for(var r2=12;r2>=0;r2--){if(rc[r2]===4)quads.push(r2);else if(rc[r2]===3)trips.push(r2);else if(rc[r2]===2)pairs.push(r2);}
+  var FLUSH=sd?6:5,FULL=sd?5:6;
+  function kick(excl,n){var res=[];for(var rr=12;rr>=0&&res.length<n;rr--){if(excl.indexOf(rr)!==-1)continue;for(var kk=0;kk<rc[rr]&&res.length<n;kk++)res.push(rr);}return res;}
+  if(quads.length){var Q=quads[0];var k=kick([Q],1);return enc(7,Q,k[0]);}
+  if(trips.length>=1&&(trips.length>=2||pairs.length>=1)){var t=trips[0];var pr=trips.length>=2?Math.max(trips[1],pairs.length?pairs[0]:-1):pairs[0];return enc(FULL,t,pr);}
+  if(flushSuit>=0){var fr=suitR[flushSuit].slice().sort(function(a,b){return b-a;}).slice(0,5);return enc(FLUSH,fr[0],fr[1],fr[2],fr[3],fr[4]);}
+  var st=topStraight(present,sd);if(st>=0)return enc(4,st);
+  if(trips.length){var t2=trips[0];var k2=kick([t2],2);return enc(3,t2,k2[0],k2[1]);}
+  if(pairs.length>=2){var hp=pairs[0],lp=pairs[1];var k3=kick([hp,lp],1);return enc(2,hp,lp,k3[0]);}
+  if(pairs.length===1){var p1=pairs[0];var k4=kick([p1],3);return enc(1,p1,k4[0],k4[1],k4[2]);}
+  var k5=kick([],5);return enc(0,k5[0],k5[1],k5[2],k5[3],k5[4]);}
+function bestOmaha(hole,board){var best=-1;for(var a=0;a<hole.length;a++)for(var b=a+1;b<hole.length;b++)for(var i=0;i<board.length;i++)for(var j=i+1;j<board.length;j++)for(var k=j+1;k<board.length;k++){var v=scoreValue([hole[a],hole[b],board[i],board[j],board[k]],false);if(v>best)best=v;}return best;}
+function makeDeck(sd){var d=[],lo=sd?4:0;for(var r=lo;r<=12;r++)for(var s=0;s<4;s++)d.push(cid(r,s));return d;}
+function handName(value,sd){
+  var o=decode(value),cat=o.cat,tb=o.tb,FLUSH=sd?6:5,FULL=sd?5:6;
+  if(cat===8)return tb[0]===12?"Royal flush":RANKS[tb[0]]+"-high straight flush";
+  if(cat===7)return "Four of a kind, "+PLURAL[tb[0]];
+  if(cat===FULL)return "Full house, "+PLURAL[tb[0]]+" over "+PLURAL[tb[1]];
+  if(cat===FLUSH)return RANKS[tb[0]]+"-high flush";
+  if(cat===4)return RANKS[tb[0]]+"-high straight";
+  if(cat===3)return "Three of a kind, "+PLURAL[tb[0]];
+  if(cat===2)return "Two pair, "+PLURAL[tb[0]]+" and "+PLURAL[tb[1]];
+  if(cat===1)return "Pair of "+PLURAL[tb[0]];
+  return RANKS[tb[0]]+"-high";}
+var GAMES={
+  holdem:{label:"Hold\u2019em",holeSize:2,shortDeck:false,omaha:false,note:"Texas Hold\u2019em \u00b7 best 5 of 7"},
+  omaha:{label:"Omaha",holeSize:4,shortDeck:false,omaha:true,note:"Pot-Limit Omaha \u00b7 use exactly 2 + 3"},
+  shortdeck:{label:"Short Deck",holeSize:2,shortDeck:true,omaha:false,note:"36-card deck \u00b7 flush beats full house"}
+};
+function iterationsFor(g,opp){var base=Math.max(4000,Math.min(16000,Math.round(140000/(opp+8))));return GAMES[g].omaha?Math.round(base*0.42):base;}
+
+/* ===== state ===== */
+var state={game:"holdem",opponents:1,hole:[null,null],board:[null,null,null,null,null],picker:null,lastResult:null,calculating:false,progress:0,history:{}};
+var runToken=0;
+function pct(x){return (x*100).toFixed(1);}
+function cfg(){return GAMES[state.game];}
+function usedSet(){var s={};for(var i=0;i<state.hole.length;i++)if(state.hole[i]!=null)s[state.hole[i]]=1;for(var j=0;j<state.board.length;j++)if(state.board[j]!=null)s[state.board[j]]=1;return s;}
+function holeReady(){return state.hole.every(function(c){return c!=null;});}
+function boardCards(){return state.board.filter(function(c){return c!=null;});}
+
+/* ===== DOM refs ===== */
+var $=function(id){return document.getElementById(id);};
+var elSeg=$("seg"),elGameNote=$("gamenote"),elOppNum=$("oppNum"),elOppCap=$("oppCap"),
+    elOppMinus=$("oppMinus"),elOppPlus=$("oppPlus"),elClear=$("clearAll"),
+    elHole=$("holeCards"),elBoard=$("board"),elResult=$("result"),elSheet=$("sheetMount");
+
+/* ===== build result skeleton once (keeps inputs/focus stable) ===== */
+function buildResultSkeleton(){
+  elResult.innerHTML=
+    '<div class="pk-empty" id="emptyMsg"></div>'+
+    '<div id="analysis" style="display:none">'+
+      '<div class="pk-readout"><div class="pk-big"><span class="pk-bignum" id="bigNum">0.0</span><span class="pk-bigpct">%</span></div>'+
+      '<div class="pk-biglbl"><span id="bigLbl">chance to win</span><span class="pk-live" id="liveLbl"></span></div></div>'+
+      '<div class="pk-rail"><div class="pk-seg-win" id="barWin"></div><div class="pk-seg-tie" id="barTie"></div><div class="pk-seg-lose" id="barLose"></div></div>'+
+      '<div class="pk-legend">'+
+        '<div class="pk-leg"><span class="pk-dot win"></span><span class="pk-leglbl">Win</span><span class="pk-legval" id="legWin">&ndash;</span></div>'+
+        '<div class="pk-leg"><span class="pk-dot tie"></span><span class="pk-leglbl">Tie</span><span class="pk-legval" id="legTie">&ndash;</span></div>'+
+        '<div class="pk-leg"><span class="pk-dot lose"></span><span class="pk-leglbl">Lose</span><span class="pk-legval" id="legLose">&ndash;</span></div>'+
+      '</div>'+
+      '<div class="pk-made" id="madeWrap"><span class="pk-eyebrow">Your hand right now</span><span class="pk-madeval" id="madeVal"></span></div>'+
+      '<div class="pk-streets" id="streets"></div>'+
+      '<div class="pk-footnote" id="footnote"></div>'+
+      '<div class="pk-coach" id="coachWrap">'+
+        '<div class="pk-coachhead"><span class="pk-eyebrow">Coach \u00b7 next move</span><span class="pk-badge" id="badge"></span></div>'+
+        '<div class="pk-move" id="move"></div>'+
+        '<p class="pk-why" id="why"></p>'+
+        '<div class="pk-po"><span class="pk-polbl">Facing a bet? Enter the numbers for a pot-odds call:</span>'+
+          '<div class="pk-poinputs">'+
+            '<label>Pot now<input id="potInput" inputmode="decimal" placeholder="0" /></label>'+
+            '<label>To call<input id="callInput" inputmode="decimal" placeholder="0" /></label>'+
+          '</div></div>'+
+        '<div id="meterWrap" style="display:none"><div class="pk-meter"><div class="pk-meterfill" id="meterFill"></div><div class="pk-metermark" id="meterMark"></div></div>'+
+          '<div class="pk-merow"><span>You have <b id="meHave">0%</b></span><span><b id="meNeed">0%</b> needed to call</span></div></div>'+
+        '<ul class="pk-tips" id="tips"></ul>'+
+        '<p class="pk-caveat">This is the math floor only &mdash; it assumes opponents hold random cards and ignores position, betting patterns, and implied odds. Learn the numbers from it, but don\u2019t treat them as a guarantee.</p>'+
+      '</div>'+
+    '</div>';
+  $("potInput").addEventListener("input",function(e){e.target.value=e.target.value.replace(/[^0-9.]/g,"");updateCoach();});
+  $("callInput").addEventListener("input",function(e){e.target.value=e.target.value.replace(/[^0-9.]/g,"");updateCoach();});
+}
+
+/* ===== renderers ===== */
+function renderSeg(){
+  elSeg.innerHTML="";
+  Object.keys(GAMES).forEach(function(k){
+    var b=document.createElement("button");
+    b.className="pk-segbtn"+(state.game===k?" on":"");
+    b.setAttribute("role","tab"); b.textContent=GAMES[k].label;
+    b.onclick=function(){ if(state.game===k)return; state.game=k; onGameChange(); };
+    elSeg.appendChild(b);
+  });
+  elGameNote.textContent=cfg().note;
+}
+function renderOpp(){
+  elOppNum.textContent=state.opponents;
+  elOppCap.textContent="random "+(state.opponents===1?"hand":"hands");
+  elOppMinus.disabled=state.opponents<=1; elOppPlus.disabled=state.opponents>=9;
+}
+function slotEl(group,index,id,big){
+  var b=document.createElement("button");
+  b.className="pk-slot"+(big?" lg":"")+(id!=null?" filled":"")+(state.picker&&state.picker.group===group&&state.picker.index===index?" active":"");
+  if(id!=null){var r=cardR(id),s=cardS(id);
+    b.innerHTML='<span class="pk-card'+(SUIT_RED[s]?" s-r":"")+'"><span class="pk-crank">'+RANKS[r]+'</span><span class="pk-csuit">'+SUITS[s]+'</span></span>';
+  } else { b.innerHTML='<span class="pk-plus">+</span>'; }
+  b.onclick=function(){ openPicker(group,index); };
+  return b;
+}
+function renderHole(){
+  elHole.innerHTML="";
+  for(var i=0;i<state.hole.length;i++) elHole.appendChild(slotEl("hole",i,state.hole[i],true));
+}
+function renderBoard(){
+  elBoard.innerHTML="";
+  var mk=function(label,idxs){
+    var g=document.createElement("div"); g.className="pk-group";
+    idxs.forEach(function(ix){ g.appendChild(slotEl("board",ix,state.board[ix],false)); });
+    var l=document.createElement("span"); l.className="pk-grouplbl"; l.textContent=label; g.appendChild(l);
+    return g;
+  };
+  elBoard.appendChild(mk("Flop",[0,1,2]));
+  elBoard.appendChild(mk("Turn",[3]));
+  elBoard.appendChild(mk("River",[4]));
+}
+function currentBest(){
+  if(!holeReady())return null;
+  var bc=boardCards();
+  if(cfg().omaha){ if(bc.length<3)return {wait:true}; return {name:handName(bestOmaha(state.hole,bc),false)}; }
+  return {name:handName(scoreValue(state.hole.concat(bc),cfg().shortDeck),cfg().shortDeck)};
+}
+function renderResult(){
+  $("emptyMsg").textContent="Pick your "+cfg().holeSize+" cards to read the odds.";
+  if(!holeReady()){ $("emptyMsg").style.display=""; $("analysis").style.display="none"; return; }
+  $("emptyMsg").style.display="none"; $("analysis").style.display="";
+  var res=state.lastResult;
+  var winShown=res?(res.win+res.tie):0;
+  $("bigNum").textContent=pct(winShown);
+  $("bigLbl").textContent="chance to win"+(res&&res.tie>0.001?" or split":"");
+  $("liveLbl").textContent=state.calculating?"estimating\u2026":"";
+  $("barWin").style.width=((res?res.win:0)*100)+"%";
+  $("barTie").style.width=((res?res.tie:0)*100)+"%";
+  $("barLose").style.width=((res?res.lose:0)*100)+"%";
+  $("legWin").innerHTML=res?pct(res.win)+"%":"&ndash;";
+  $("legTie").innerHTML=res?pct(res.tie)+"%":"&ndash;";
+  $("legLose").innerHTML=res?pct(res.lose)+"%":"&ndash;";
+  var cb=currentBest();
+  if(cb&&cb.name){ $("madeWrap").style.display=""; $("madeWrap").innerHTML='<span class="pk-eyebrow">Your hand right now</span><span class="pk-madeval">'+cb.name+'</span>'; }
+  else if(cb&&cb.wait){ $("madeWrap").style.display=""; $("madeWrap").innerHTML='<span class="pk-madehint">Made hand shows after the flop</span>'; }
+  else { $("madeWrap").style.display="none"; }
+  // streets
+  var bc=boardCards().length;
+  var defs=[["Pre-flop",0],["Flop",3],["Turn",4],["River",5]];
+  var sh="";
+  for(var i=0;i<defs.length;i++){var lbl=defs[i][0],key=defs[i][1];
+    sh+='<div class="pk-street'+(bc===key?" now":"")+'"><span class="pk-streetlbl">'+lbl+'</span><span class="pk-streetval">'+(state.history[key]!=null?pct(state.history[key])+"%":"\u2013")+'</span></div>';}
+  $("streets").innerHTML=sh;
+  // footnote
+  var fn="vs "+state.opponents+" random "+(state.opponents===1?"hand":"hands");
+  if(res)fn+=" \u00b7 "+res.iters.toLocaleString()+" simulated boards";
+  if(state.calculating)fn+=" \u00b7 "+Math.round(state.progress*100)+"%";
+  $("footnote").textContent=fn;
+  updateCoach();
+}
+function updateCoach(){
+  var res=state.lastResult;
+  if(!res){ $("coachWrap").style.display="none"; return; }
+  $("coachWrap").style.display="";
+  var equity=res.win+res.tie/2, fair=1/(state.opponents+1), ratio=equity/fair;
+  var strength,sCls;
+  if(ratio>=2.0){strength="Crushing";sCls="win";}
+  else if(ratio>=1.4){strength="Strong";sCls="win";}
+  else if(ratio>=1.12){strength="Slight edge";sCls="edge";}
+  else if(ratio>=0.9){strength="About average";sCls="even";}
+  else{strength="Behind";sCls="lose";}
+  var Pn=parseFloat($("potInput").value),Cn=parseFloat($("callInput").value),potOdds=null;
+  if(Pn>0&&Cn>0){var be=Cn/(Pn+Cn),ev=equity*Pn-(1-equity)*Cn;potOdds={breakeven:be,ev:ev};}
+  var move,mCls,why;
+  if(potOdds){var b=potOdds.breakeven,ev2=potOdds.ev;
+    if(equity>=b+0.15&&ratio>=1.3){move="Bet / raise for value";mCls="win";why="You need only "+pct(b)+"% to continue and you hold "+pct(equity)+"%. Get chips in while you\u2019re the favorite \u2014 make draws pay to chase you.";}
+    else if(equity>=b){move="Call \u2014 it\u2019s profitable";mCls="edge";why="The price asks for "+pct(b)+"% equity to break even and you have "+pct(equity)+"%. Calling is +EV, worth about +"+ev2.toFixed(0)+" per call over the long run.";}
+    else if(equity>=b-0.03){move="Marginal \u2014 usually fold";mCls="even";why="You\u2019d need "+pct(b)+"% to break even but have "+pct(equity)+"%. It\u2019s close \u2014 continue only if you\u2019ll win extra chips on later streets when you hit (implied odds).";}
+    else{move="Fold";mCls="lose";why="The pot lays you "+pct(b)+"% but you only have "+pct(equity)+"%. Calling loses about "+Math.abs(ev2).toFixed(0)+" chips on average \u2014 let it go.";}
+  } else {
+    if(ratio>=1.6){move="Bet / raise for value";mCls="win";why="You\u2019re well ahead of a random hand. Build the pot while you hold the edge.";}
+    else if(ratio>=1.12){move="Bet thin or call";mCls="edge";why="A real but modest edge. Value bet carefully or call \u2014 don\u2019t stack off lightly.";}
+    else if(ratio>=0.9){move="Keep the pot small";mCls="even";why="Close to a coin flip versus random hands. Lean on position and reads rather than piling chips in.";}
+    else{move="Check / fold to pressure";mCls="lose";why="You trail an average hand. Take a free card if you can, or fold to a bet unless you\u2019re on a strong draw.";}
+  }
+  var fairLine=ratio>=1.05?("That\u2019s "+ratio.toFixed(1)+"\u00d7 an average hand\u2019s share ("+pct(fair)+"%).")
+    :ratio<=0.95?("That\u2019s below an average hand\u2019s share of "+pct(fair)+"%.")
+    :("That\u2019s right around an average hand\u2019s share ("+pct(fair)+"%).");
+  var badge=$("badge"); badge.className="pk-badge "+sCls; badge.textContent=strength;
+  var mv=$("move"); mv.className="pk-move "+mCls; mv.textContent=move;
+  $("why").textContent=why;
+  if(potOdds){ $("meterWrap").style.display="";
+    var f=$("meterFill"); f.className="pk-meterfill "+mCls; f.style.width=Math.min(100,equity*100)+"%";
+    $("meterMark").style.left=Math.min(100,potOdds.breakeven*100)+"%";
+    $("meHave").textContent=pct(equity)+"%"; $("meNeed").textContent=pct(potOdds.breakeven)+"%";
+  } else { $("meterWrap").style.display="none"; }
+  var tips="<li>You win "+pct(equity)+"% of the time here, counting split pots as half.</li><li>"+fairLine+"</li>";
+  tips+=potOdds?"<li>Pot odds give a break-even line: call only when your equity clears the price the pot is laying you.</li>"
+               :"<li>Add the pot size and the bet you face to turn this into a math-backed call or fold.</li>";
+  $("tips").innerHTML=tips;
+}
+
+/* ===== picker ===== */
+function openPicker(group,index){ state.picker={group:group,index:index}; renderPicker(); refreshSlots(); }
+function closePicker(){ state.picker=null; elSheet.innerHTML=""; refreshSlots(); }
+function refreshSlots(){ renderHole(); renderBoard(); }
+function targetCard(){ if(!state.picker)return null; return state.picker.group==="hole"?state.hole[state.picker.index]:state.board[state.picker.index]; }
+function assign(id){
+  var g=state.picker.group,ix=state.picker.index;
+  if(g==="hole")state.hole[ix]=id; else state.board[ix]=id;
+  var arr=g==="hole"?state.hole:state.board, next=-1, i;
+  for(i=ix+1;i<arr.length;i++)if(arr[i]==null){next=i;break;}
+  if(next===-1)for(i=0;i<ix;i++)if(arr[i]==null){next=i;break;}
+  if(next===-1){ closePicker(); } else { state.picker={group:g,index:next}; renderPicker(); }
+  refreshSlots(); scheduleSim();
+}
+function removeCurrent(){ var g=state.picker.group,ix=state.picker.index; if(g==="hole")state.hole[ix]=null; else state.board[ix]=null; closePicker(); scheduleSim(); }
+function renderPicker(){
+  if(!state.picker){ elSheet.innerHTML=""; return; }
+  var used=usedSet(), tgt=targetCard(), sd=cfg().shortDeck;
+  var html='<div class="pk-sheetwrap" id="sheetWrap"><div class="pk-sheet" id="sheetInner">'+
+    '<div class="pk-sheethead"><span>Choose a card</span><button class="pk-x" id="sheetX" aria-label="Close">\u2715</button></div>'+
+    '<div class="pk-grid">';
+  for(var s=0;s<4;s++){
+    html+='<span class="pk-suitcol'+(SUIT_RED[s]?" s-r":"")+'">'+SUITS[s]+'</span>';
+    for(var r=0;r<13;r++){
+      var id=cid(r,s), invalid=sd&&r<4, isUsed=(used[id]&&id!==tgt), isTgt=(id===tgt), dis=invalid||isUsed;
+      html+='<button class="pk-pc'+(SUIT_RED[s]?" s-r":"")+(isTgt?" sel":"")+(dis?" dis":"")+'" data-id="'+id+'"'+(dis?" disabled":"")+'>'+RANKS[r]+'</button>';
+    }
+  }
+  html+='</div>';
+  if(tgt!=null) html+='<button class="pk-remove" id="sheetRemove">Remove this card</button>';
+  html+='</div></div>';
+  elSheet.innerHTML=html;
+  $("sheetWrap").onclick=function(){ closePicker(); };
+  $("sheetInner").onclick=function(e){ e.stopPropagation(); };
+  $("sheetX").onclick=function(){ closePicker(); };
+  var rm=$("sheetRemove"); if(rm)rm.onclick=function(){ removeCurrent(); };
+  var btns=elSheet.querySelectorAll(".pk-pc");
+  for(var i=0;i<btns.length;i++){ if(!btns[i].disabled){ btns[i].onclick=(function(node){return function(){ assign(parseInt(node.getAttribute("data-id"),10)); };})(btns[i]); } }
+}
+
+/* ===== simulation (chunked, non-blocking) ===== */
+function scheduleSim(){
+  renderResult();
+  if(!holeReady()){ state.lastResult=null; state.calculating=false; state.progress=0; renderResult(); return; }
+  var token=++runToken;
+  var c=cfg(), sd=c.shortDeck, holeSize=c.holeSize, isOmaha=c.omaha;
+  var heroHole=state.hole.slice(), knownBoard=boardCards().slice();
+  var used=usedSet(), deck=makeDeck(sd).filter(function(x){return !used[x];});
+  var n=deck.length, needBoard=5-knownBoard.length, need=needBoard+holeSize*state.opponents;
+  var iters=iterationsFor(state.game,state.opponents);
+  if(need>n){ state.lastResult=null; state.calculating=false; renderResult(); return; }
+  var win=0,tie=0,lose=0,done=0;
+  state.calculating=true; state.progress=0; renderResult();
+  function trial(){
+    for(var i=0;i<need;i++){ var j=i+Math.floor(Math.random()*(n-i)); var t=deck[i];deck[i]=deck[j];deck[j]=t; }
+    var full=knownBoard.slice(); for(var b=0;b<needBoard;b++)full.push(deck[b]);
+    var hv=isOmaha?bestOmaha(heroHole,full):scoreValue(heroHole.concat(full),sd);
+    var idx=needBoard,maxOpp=-1;
+    for(var o=0;o<state.opponents;o++){ var oh=[]; for(var h=0;h<holeSize;h++)oh.push(deck[idx++]);
+      var ov=isOmaha?bestOmaha(oh,full):scoreValue(oh.concat(full),sd); if(ov>maxOpp)maxOpp=ov; }
+    if(hv>maxOpp)win++; else if(hv===maxOpp)tie++; else lose++;
+  }
+  function chunk(){
+    if(token!==runToken)return;
+    var start=performance.now();
+    while(done<iters && performance.now()-start<12){ trial(); done++; }
+    state.progress=done/iters; $("footnote") && (function(){ var fn="vs "+state.opponents+" random "+(state.opponents===1?"hand":"hands")+" \u00b7 "+Math.round(state.progress*100)+"%"; if($("footnote"))$("footnote").textContent=fn; })();
+    if(done<iters){ setTimeout(chunk,0); return; }
+    var resObj={win:win/iters,tie:tie/iters,lose:lose/iters,iters:iters};
+    state.lastResult=resObj; state.calculating=false;
+    var street=knownBoard.length;
+    if(street===0||street===3||street===4||street===5){ state.history[street]=resObj.win+resObj.tie/2; }
+    renderResult();
+  }
+  setTimeout(chunk,0);
+}
+
+/* ===== game / opp change ===== */
+function onGameChange(){
+  var size=cfg().holeSize, nh=[]; for(var i=0;i<size;i++)nh.push(state.hole[i]!=null?state.hole[i]:null);
+  if(cfg().shortDeck){ nh=nh.map(function(c){return (c!=null&&cardR(c)<4)?null:c;});
+    state.board=state.board.map(function(c){return (c!=null&&cardR(c)<4)?null:c;}); }
+  state.hole=nh; state.history={};
+  renderSeg(); renderHole(); renderBoard(); scheduleSim();
+}
+
+/* ===== wire events ===== */
+elOppMinus.onclick=function(){ if(state.opponents>1){ state.opponents--; state.history={}; renderOpp(); scheduleSim(); } };
+elOppPlus.onclick=function(){ if(state.opponents<9){ state.opponents++; state.history={}; renderOpp(); scheduleSim(); } };
+elClear.onclick=function(){ state.hole=[]; for(var i=0;i<cfg().holeSize;i++)state.hole.push(null); state.board=[null,null,null,null,null]; state.history={}; closePicker(); renderHole(); renderBoard(); scheduleSim(); };
+
+/* ===== init ===== */
+buildResultSkeleton();
+renderSeg(); renderOpp(); renderHole(); renderBoard(); renderResult();
+</script>
+</body>
+</html>
