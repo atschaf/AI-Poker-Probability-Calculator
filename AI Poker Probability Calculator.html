@@ -26,7 +26,7 @@ html,body{margin:0;padding:0;background:#0c1310;}
   background:radial-gradient(120% 80% at 50% -10%, #14201a 0%, var(--bg) 60%);
   color:var(--cream);
   max-width:560px; margin:0 auto;
-  padding:calc(22px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  padding:calc(22px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
   min-height:100vh; box-sizing:border-box; -webkit-font-smoothing:antialiased;
 }
 .pk-root *{box-sizing:border-box;}
@@ -146,10 +146,40 @@ html,body{margin:0;padding:0;background:#0c1310;}
 .pk-remove:hover{background:rgba(156,63,78,.12);}
 @media (prefers-reduced-motion: reduce){ .pk-seg-win,.pk-seg-tie,.pk-seg-lose,.pk-meterfill{transition:none;} .pk-sheet{animation:none;} }
 @media (max-width:360px){ .pk-bignum{font-size:52px;} .pk-grid{grid-template-columns:20px repeat(13,1fr); gap:3px;} .pk-pc{height:29px; font-size:12px;} }
+.pk-rowbtns{display:flex; gap:14px; align-items:center;}
+.pk-hint{font-size:11.5px; color:var(--win); font-family:'Spline Sans Mono',monospace; letter-spacing:.03em; margin-top:10px; display:none;}
+.pk-slot.back{border-style:solid; border-color:#3a4a3f; background:#101a14; box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.pk-cardback{width:100%; height:100%; border-radius:7px; display:flex; align-items:center; justify-content:center;
+  background:
+   repeating-linear-gradient(45deg, rgba(216,168,56,.18) 0 3px, transparent 3px 7px),
+   repeating-linear-gradient(-45deg, rgba(216,168,56,.18) 0 3px, transparent 3px 7px),
+   linear-gradient(155deg,#1a261f,#101a14);}
+.pk-cardback span{color:var(--win); font-size:17px; opacity:.9;}
+.pk-nav{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center; gap:6px;
+  background:rgba(12,19,16,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
+.pk-navbtn{flex:1; max-width:240px; padding:11px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--muted); transition:background .15s,color .15s;}
+.pk-navbtn.on{background:var(--win); color:#1a1206;}
+.cs-row{background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:14px 15px; margin-bottom:10px;}
+.cs-head{display:flex; align-items:center; gap:10px; margin-bottom:11px;}
+.cs-rank{font-family:'Spline Sans Mono',monospace; font-size:12px; font-weight:600; color:#1a1206; background:var(--win); width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex:none;}
+.cs-name{font-size:15.5px; font-weight:700; color:var(--cream);}
+.cs-cards{display:flex; gap:6px; margin-bottom:10px;}
+.cs-card{width:30px; height:42px; background:var(--cream); border-radius:5px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#15170f; box-shadow:0 1px 3px rgba(0,0,0,.35);}
+.cs-card.s-r{color:#c2283b;}
+.cs-cr{font-weight:700; font-size:13px; line-height:1;}
+.cs-cs{font-size:12px; line-height:1; margin-top:1px;}
+.cs-desc{font-size:12.5px; line-height:1.5; color:var(--muted);}
+.cs-notes{margin-top:6px; padding:15px; background:var(--panel2); border:1px solid var(--line); border-radius:13px;}
+.cs-notes h3{font-family:'Spline Sans Mono',monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:0 0 11px; font-weight:500;}
+.cs-notes ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px;}
+.cs-notes li{position:relative; padding-left:16px; font-size:12.5px; line-height:1.5; color:var(--muted);}
+.cs-notes li::before{content:"\2666"; position:absolute; left:0; top:2px; color:var(--win); font-size:9px;}
 </style>
 </head>
 <body>
 <div class="pk-root">
+  <div id="viewCalc">
   <header class="pk-head">
     <div class="pk-title">
       <span class="pk-suitmark s-r">&#9829;</span><span class="pk-suitmark">&#9824;</span>
@@ -170,8 +200,9 @@ html,body{margin:0;padding:0;background:#0c1310;}
     <span class="pk-oppcap" id="oppCap">random hand</span>
   </div>
   <section class="pk-section">
-    <div class="pk-rowhead"><span class="pk-eyebrow">Your hand</span><button class="pk-clear" id="clearAll">Clear all</button></div>
+    <div class="pk-rowhead"><span class="pk-eyebrow">Your hand</span><span class="pk-rowbtns"><button class="pk-clear" id="hideToggle">Hide cards</button><button class="pk-clear" id="clearAll">Clear all</button></span></div>
     <div class="pk-cards" id="holeCards"></div>
+    <div class="pk-hint" id="hideHint"></div>
   </section>
   <section class="pk-section">
     <span class="pk-eyebrow">Community board</span>
@@ -180,7 +211,29 @@ html,body{margin:0;padding:0;background:#0c1310;}
   <section class="pk-result" id="result"></section>
   <p class="pk-disclaimer">Estimates assume opponents hold random cards. Numbers are Monte&nbsp;Carlo approximations and shift slightly each run.</p>
   <p class="pk-install">On iPhone: open this page in <b>Safari</b>, tap the <b>Share</b> button, then <b>Add to Home Screen</b> to use it like an app (works offline after that).</p>
+  </div>
+
+  <div id="viewCheat" style="display:none">
+    <header class="pk-head">
+      <div class="pk-title"><span class="pk-suitmark">&#9824;</span><h1>HAND&nbsp;RANKINGS</h1><span class="pk-suitmark s-r">&#9829;</span></div>
+      <p class="pk-sub">Strongest to weakest &mdash; best five cards win</p>
+    </header>
+    <div id="cheatList"></div>
+    <div class="cs-notes">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Every hand is your best five cards &mdash; any extra cards don&rsquo;t count.</li>
+        <li>If two players make the same type of hand, the higher cards (kickers) decide the winner.</li>
+        <li>Short Deck rules differ: a flush beats a full house, and A-6-7-8-9 is the lowest straight.</li>
+      </ul>
+    </div>
+  </div>
 </div>
+
+<nav class="pk-nav">
+  <button class="pk-navbtn on" data-view="calc">Calculator</button>
+  <button class="pk-navbtn" data-view="cheat">Cheat&nbsp;Sheet</button>
+</nav>
 <div id="sheetMount"></div>
 
 <script>
@@ -236,7 +289,7 @@ var GAMES={
 function iterationsFor(g,opp){var base=Math.max(4000,Math.min(16000,Math.round(140000/(opp+8))));return GAMES[g].omaha?Math.round(base*0.42):base;}
 
 /* ===== state ===== */
-var state={game:"holdem",opponents:1,hole:[null,null],board:[null,null,null,null,null],picker:null,lastResult:null,calculating:false,progress:0,history:{}};
+var state={game:"holdem",opponents:1,hole:[null,null],board:[null,null,null,null,null],picker:null,lastResult:null,calculating:false,progress:0,history:{},view:"calc",hidden:false,peek:{}};
 var runToken=0;
 function pct(x){return (x*100).toFixed(1);}
 function cfg(){return GAMES[state.game];}
@@ -313,7 +366,62 @@ function slotEl(group,index,id,big){
 }
 function renderHole(){
   elHole.innerHTML="";
-  for(var i=0;i<state.hole.length;i++) elHole.appendChild(slotEl("hole",i,state.hole[i],true));
+  for(var i=0;i<state.hole.length;i++) elHole.appendChild(holeSlotEl(i));
+  var hint=document.getElementById("hideHint");
+  if(hint){ hint.textContent=state.hidden?"Cards hidden \u2014 tap a card to peek":""; hint.style.display=state.hidden?"block":"none"; }
+  var ht=document.getElementById("hideToggle"); if(ht) ht.textContent=state.hidden?"Show cards":"Hide cards";
+}
+function holeSlotEl(i){
+  var id=state.hole[i];
+  var active=state.picker&&state.picker.group==="hole"&&state.picker.index===i;
+  var showBack=state.hidden&&!state.peek[i];
+  var b=document.createElement("button");
+  if(showBack){
+    b.className="pk-slot lg back";
+    b.setAttribute("aria-label","Hidden card, tap to peek");
+    b.innerHTML='<span class="pk-cardback"><span>\u2660</span></span>';
+    b.onclick=function(){ state.peek[i]=true; renderHole(); };
+    return b;
+  }
+  if(id!=null){
+    var r=cardR(id),s=cardS(id);
+    b.className="pk-slot lg filled"+(active?" active":"");
+    b.innerHTML='<span class="pk-card'+(SUIT_RED[s]?" s-r":"")+'"><span class="pk-crank">'+RANKS[r]+'</span><span class="pk-csuit">'+SUITS[s]+'</span></span>';
+  } else {
+    b.className="pk-slot lg"+(active?" active":"");
+    b.innerHTML='<span class="pk-plus">+</span>';
+  }
+  b.onclick=function(){ if(state.hidden){ state.peek[i]=false; renderHole(); } else { openPicker("hole",i); } };
+  return b;
+}
+function setView(v){
+  state.view=v;
+  document.getElementById("viewCalc").style.display=(v==="calc")?"":"none";
+  document.getElementById("viewCheat").style.display=(v==="cheat")?"":"none";
+  var btns=document.querySelectorAll(".pk-navbtn");
+  for(var i=0;i<btns.length;i++){ btns[i].className="pk-navbtn"+(btns[i].getAttribute("data-view")===v?" on":""); }
+  window.scrollTo(0,0);
+}
+var CHEAT=[
+  {n:"Royal Flush",  c:[[12,0],[11,0],[10,0],[9,0],[8,0]], d:"Ace-high straight flush. The best hand in poker \u2014 it can\u2019t be beaten."},
+  {n:"Straight Flush",c:[[7,1],[6,1],[5,1],[4,1],[3,1]],   d:"Five cards in a row, all the same suit."},
+  {n:"Four of a Kind",c:[[10,0],[10,1],[10,2],[10,3],[2,0]],d:"All four cards of one rank. Also called \u201Cquads.\u201D"},
+  {n:"Full House",   c:[[11,0],[11,1],[11,2],[5,3],[5,0]], d:"Three of a kind plus a pair."},
+  {n:"Flush",        c:[[12,2],[9,2],[6,2],[3,2],[0,2]],   d:"Any five cards of the same suit."},
+  {n:"Straight",     c:[[6,0],[5,1],[4,2],[3,3],[2,0]],    d:"Five cards in sequence, suits mixed."},
+  {n:"Three of a Kind",c:[[3,0],[3,1],[3,2],[11,3],[0,0]], d:"Three cards of one rank. A \u201Cset\u201D or \u201Ctrips.\u201D"},
+  {n:"Two Pair",     c:[[12,0],[12,1],[7,2],[7,3],[10,0]], d:"Two different pairs."},
+  {n:"One Pair",     c:[[8,0],[8,1],[11,2],[4,3],[1,0]],   d:"Two cards of the same rank."},
+  {n:"High Card",    c:[[12,0],[9,1],[6,2],[3,3],[0,0]],   d:"No combination \u2014 your highest card plays."}
+];
+function miniCard(r,s){ return '<span class="cs-card'+(SUIT_RED[s]?" s-r":"")+'"><span class="cs-cr">'+RANKS[r]+'</span><span class="cs-cs">'+SUITS[s]+'</span></span>'; }
+function buildCheatSheet(){
+  var html="";
+  for(var i=0;i<CHEAT.length;i++){ var h=CHEAT[i],cards="";
+    for(var j=0;j<h.c.length;j++) cards+=miniCard(h.c[j][0],h.c[j][1]);
+    html+='<div class="cs-row"><div class="cs-head"><span class="cs-rank">'+(i+1)+'</span><span class="cs-name">'+h.n+'</span></div><div class="cs-cards">'+cards+'</div><div class="cs-desc">'+h.d+'</div></div>';
+  }
+  document.getElementById("cheatList").innerHTML=html;
 }
 function renderBoard(){
   elBoard.innerHTML="";
@@ -497,10 +605,13 @@ function onGameChange(){
 /* ===== wire events ===== */
 elOppMinus.onclick=function(){ if(state.opponents>1){ state.opponents--; state.history={}; renderOpp(); scheduleSim(); } };
 elOppPlus.onclick=function(){ if(state.opponents<9){ state.opponents++; state.history={}; renderOpp(); scheduleSim(); } };
-elClear.onclick=function(){ state.hole=[]; for(var i=0;i<cfg().holeSize;i++)state.hole.push(null); state.board=[null,null,null,null,null]; state.history={}; closePicker(); renderHole(); renderBoard(); scheduleSim(); };
+elClear.onclick=function(){ state.hole=[]; for(var i=0;i<cfg().holeSize;i++)state.hole.push(null); state.board=[null,null,null,null,null]; state.history={}; state.peek={}; closePicker(); renderHole(); renderBoard(); scheduleSim(); };
+document.getElementById("hideToggle").onclick=function(){ state.hidden=!state.hidden; state.peek={}; renderHole(); };
+(function(){ var nb=document.querySelectorAll(".pk-navbtn"); for(var i=0;i<nb.length;i++){ nb[i].onclick=(function(node){return function(){ setView(node.getAttribute("data-view")); };})(nb[i]); } })();
 
 /* ===== init ===== */
 buildResultSkeleton();
+buildCheatSheet();
 renderSeg(); renderOpp(); renderHole(); renderBoard(); renderResult();
 </script>
 </body>
